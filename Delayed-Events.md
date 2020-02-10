@@ -34,3 +34,6 @@ public boolean canExecute(){
 
 # Queuing delayed events
 To queue a delayed event, you use the static method DelayHandler.addEvent, and pass in an instance of a delayed event.
+```java
+DelayHandler.addEvent(new DelayedTeleportEvent(destination, 5));
+```
