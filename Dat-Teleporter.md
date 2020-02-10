@@ -4,5 +4,5 @@ This is a very simple class for handling placing the player after they move dime
 
 An example of using [Dat Teleporter](https://jtljac.github.io/DatModdingAPI/com/demmodders/datmoddingapi/util/DatTeleporter.html):
 ```java
-player.changeDimension(Location.dim, new DatTeleporter(Location));
+EntityPlayer.changeDimension(Location.dim, new DatTeleporter(Location));
 ```
