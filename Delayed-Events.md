@@ -1,10 +1,9 @@
 Dat Modding API adds an easy method to delay code from executing till a defined condition is met, usually a set amount of time passing.
 
-This is achieved using the class 
-[https://jtljac.github.io/DatModdingAPI/com/demmodders/datmoddingapi/delayedexecution/DelayHandler.html](Delay Handler). This class contains the logic for processing delayed events, and provides methods for creating delayed events.
+This is achieved using the class [Delay Handler](https://jtljac.github.io/DatModdingAPI/com/demmodders/datmoddingapi/delayedexecution/DelayHandler.html). This class contains the logic for processing delayed events, and provides methods for creating delayed events.
 
 # Creating a delayed event
-To create a delayed event, you must create a class that implements the [https://jtljac.github.io/DatModdingAPI/com/demmodders/datmoddingapi/interfaces/IDelayedEventInterface.html](IDelayedEventInterface), this interface contains 3 events that tell the delayed event class when to execute, whether to requeue to be checked and executed again, and how to execute.
+To create a delayed event, you must create a class that implements the [IDelayedEventInterface](https://jtljac.github.io/DatModdingAPI/com/demmodders/datmoddingapi/interfaces/IDelayedEventInterface.html), this interface contains 3 events that tell the delayed event class when to execute, whether to requeue to be checked and executed again, and how to execute.
 
 ## canExecute
 This method checks to see if the delayed event should execute, it should return a boolean that is true if it should execute.
