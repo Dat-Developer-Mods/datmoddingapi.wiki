@@ -37,3 +37,9 @@ To queue a delayed event, you use the static method DelayHandler.addEvent, and p
 ```java
 DelayHandler.addEvent(new DelayedTeleportEvent(destination, 5));
 ```
+
+# Base Delayed Event
+To simplify things, Dat Modding API contains a base class that impliments IDelayedEventInterface that is mostly setup for a timed delayed event, only needing the execute method to be overridden. This can be extended for easily setting up a delayed event.
+
+# Example Delayed Event
+Dat Modding API also comes with an example delayed event for teleporting: [DelayedTeleportEvent](https://jtljac.github.io/DatModdingAPI/com/demmodders/datmoddingapi/delayedexecution/delayedevents/DelayedTeleportEvent.html), which is setup to teleport the player to a specified location after a specified amount of time, cancelling if they move further than a block or disconnect.
