@@ -7,7 +7,7 @@ You can download the latest release, stick that in a directory in your project (
 
 # Method Two
 You can add the curse maven repository to your project, and fetch Dat Modding API from there
-Add the following to your build.gradle somewhere above `apply plugin: 'forge'`
+Add the following to your build.gradle:
 
 ```java
 repositories {
@@ -19,4 +19,4 @@ repositories {
 ```
 
 And under dependencies add:
-`compile 'dat-modding-api:datmoddingapi:1.+'`
+`compile 'dat-modding-api:datmoddingapi:latest'`
