@@ -31,3 +31,6 @@ public boolean canExecute(){
     return super.canExecute() && !cancelled;
 }
 ```
+
+# Queuing delayed events
+To queue a delayed event, you use the static method DelayHandler.addEvent, and pass in an instance of a delayed event.
