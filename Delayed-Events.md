@@ -21,3 +21,14 @@ This method is the actual code that is run when the delayed event is ready to ex
 
 ## shouldRequeue
 This method is used to check to see if the event should be requeued in the Delayed Event Class to be called again, it is called every time the event is checked, after canExecute and, if it could execute, execute. It is given a boolean that is true if the execute method was called, and is expected to return a boolean that is true if it should be requeued. This is usually used to requeue the event when canExecute returns false, however, the reason it has been implemented like this is so you can cancel the event from executing if some other conditions have been met. For example, in an event that teleports the player after a delay, if the player has moved or even logged out, you don't want to teleport them anymore, this method allows you to cancel the event in these conditions.
+```java
+@Override
+public boolean canExecute(){
+    // Ensure the player is still on the server, and hasn't moved more than a block away from their start point
+    if (player.isDead || player.hasDisconnected() || Math.abs(Math.pow(player.posX - startX, 2) + Math.pow(player.posZ - startZ, 2)) > 1){
+        cancelled = true;
+        if(!player.hasDisconnected()) player.sendMessage(new TextComponentString(textCancelledColour + "Teleport Cancelled"));
+    }
+    return super.canExecute() && !cancelled;
+}
+```
