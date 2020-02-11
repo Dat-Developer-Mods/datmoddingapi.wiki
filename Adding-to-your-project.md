@@ -11,12 +11,9 @@ Add the following to your build.gradle:
 
 ```java
 repositories {
-    maven {
-        name = "CurseForge"
-        url = "https://minecraft.curseforge.com/api/maven/"
-    }
+    maven { url 'https://jitpack.io' }
 }
 ```
 
 And under dependencies add:
-`compile 'dat-modding-api:datmoddingapi:latest'`
+`compile 'com.github.jtljac:DatModdingAPI:1.+'`
