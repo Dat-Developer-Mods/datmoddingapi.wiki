@@ -1,19 +1,19 @@
-To easily add Dat Modding API to your project, you can use two methods:
+DatModdingAPI is available as a maven library at https://maven.datdeveloper.com/
 
-# Method One
-You can download the latest release, stick that in a directory in your project (E.G. "{Project}/libs"), then in your build.gradle tell it to compile the files in that directory by adding the following into the dependencies section of the build.gradle (replace 'libs' with whatever subdirectory you put the jar in):
-
-`compile fileTree(dir: 'libs', include: ['*.jar'])`
-
-# Method Two
-You can add the curse maven repository to your project, and fetch Dat Modding API from there
-Add the following to your build.gradle:
-
-```java
-repositories {
-    maven { url 'https://jitpack.io' }
+To add to your project, add the following repository in `build.gradle`
+```groovy
+maven {
+    url "https://maven.datdeveloper.com/releases"
 }
 ```
 
-And under dependencies add:
-`compile 'com.github.jtljac:DatModdingAPI:1.+'`
+Create a version variable in `gradle.properties`, changing `MINCRAFTVERSION` to your version of minecraft, and `VERSION`
+to the latest available version of `Dat Modding API`
+```groovy
+datmoddingapi_version=MINECRAFTVERSION-VERSION
+```
+
+Then add the following dependency in `build.gradle`
+```groovy
+implementation fg.deobf("com.datdeveloper:datmoddingapi:${datmoddingapi_version}")
+```
